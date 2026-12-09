@@ -1,14 +1,11 @@
 package funkin.objects.note;
 
-import funkin.states.editors.ChartingState;
-import flash.display.BitmapData;
-import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.graphics.frames.FlxAtlasFrames;
-import flixel.math.FlxMath;
 import flixel.math.FlxPoint;
-import flixel.util.FlxColor;
+
 import funkin.backend.math.Vector3;
+import funkin.states.editors.ChartingState;
+import funkin.states.PlayState;
 
 using StringTools;
 

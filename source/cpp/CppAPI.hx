@@ -1,5 +1,9 @@
 package cpp;
 
+import external.Transparency;
+import external.Wallpaper;
+import external.WindowsData;
+
 class CppAPI
 {
 	#if cpp

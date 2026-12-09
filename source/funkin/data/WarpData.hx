@@ -5,6 +5,8 @@ import flixel.FlxSprite;
 import flixel.tweens.FlxTween;
 import lime.utils.Assets;
 
+import funkin.states.WarpState;
+
 using StringTools;
 
 class WarpData

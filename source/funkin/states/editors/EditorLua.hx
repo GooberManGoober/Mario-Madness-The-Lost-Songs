@@ -21,6 +21,8 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 
+import funkin.states.editors.EditorPlayState;
+
 using StringTools;
 #if sys
 import sys.FileSystem;

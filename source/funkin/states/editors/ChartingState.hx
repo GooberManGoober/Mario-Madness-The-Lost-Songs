@@ -3,6 +3,10 @@ package funkin.states.editors;
 import funkin.backend.Conductor.BPMChangeEvent;
 import funkin.data.Section.SwagSection;
 import funkin.data.Song.SwagSong;
+import funkin.objects.FlxUIDropDownMenuCustom;
+
+import funkin.states.editors.EditorPlayState;
+
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxObject;
@@ -38,6 +42,7 @@ import openfl.utils.Assets as OpenFlAssets;
 import lime.media.AudioBuffer;
 import haxe.io.Bytes;
 import flash.geom.Rectangle;
+
 #if MODS_ALLOWED
 import sys.io.File;
 import sys.FileSystem;

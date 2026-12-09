@@ -2,13 +2,15 @@
 package funkin.game.modchart;
 
 import flixel.tweens.FlxEase;
-import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.FlxSprite;
 import flixel.FlxG;
+
 import funkin.backend.math.Vector3;
 import funkin.game.modchart.Modifier.ModifierType;
 import funkin.game.modchart.modifiers.*;
 import funkin.game.modchart.events.*;
+
+import funkin.states.PlayState;
 
 // Weird amalgamation of Schmovin' modifier system, Andromeda modifier system and my own new shit -neb
 

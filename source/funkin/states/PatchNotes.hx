@@ -1,8 +1,5 @@
 package funkin.states;
 
-import funkin.game.shaders.TitleScreenShaders.NTSCGlitch;
-import funkin.game.shaders.TitleScreenShaders.NTSCSFilter;
-import funkin.game.shaders.TitleScreenShaders.TVStatic;
 import flash.text.TextField;
 import flixel.FlxG;
 import flixel.FlxObject;

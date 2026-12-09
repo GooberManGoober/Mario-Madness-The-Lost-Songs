@@ -7,6 +7,8 @@ import funkin.backend.math.*;
 import funkin.game.modchart.*;
 import ui.*;
 
+import funkin.states.PlayState;
+
 class BeatModifier extends NoteModifier {
     override function getName()return 'beat';
     override function getPos(time:Float, visualDiff:Float, timeDiff:Float, beat:Float, pos:Vector3, data:Int, player:Int, obj:FlxSprite){

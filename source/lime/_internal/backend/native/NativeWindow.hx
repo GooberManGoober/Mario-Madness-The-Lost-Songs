@@ -23,6 +23,8 @@ import lime.ui.MouseCursor;
 import lime.ui.Window;
 import lime.utils.UInt8Array;
 
+import funkin.states.TitleState;
+
 #if !lime_debug
 @:fileXml('tags="haxe,release"')
 @:noDebug

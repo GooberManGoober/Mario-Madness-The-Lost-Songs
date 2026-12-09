@@ -32,6 +32,14 @@ import openfl.ui.Mouse;
 import sys.FileSystem;
 import sys.io.File;
 
+import funkin.states.editors.MasterEditorMenu;
+import funkin.states.options.OptionsState;
+import funkin.states.substates.CustomFreeplayState;
+import funkin.states.StoryMenuState;
+import funkin.states.CreditsState;
+import funkin.states.PatchNotes;
+import funkin.states.WarpState;
+
 using StringTools;
 
 class MainMenuState extends MusicBeatState {

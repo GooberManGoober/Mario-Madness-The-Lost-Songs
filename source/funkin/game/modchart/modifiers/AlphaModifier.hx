@@ -7,6 +7,8 @@ import funkin.backend.math.*;
 import funkin.game.modchart.*;
 import ui.*;
 
+import funkin.states.PlayState;
+
 class AlphaModifier extends NoteModifier {
 	override function getName()
 		return 'stealth';

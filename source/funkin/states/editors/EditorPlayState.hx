@@ -18,6 +18,8 @@ import flixel.util.FlxSort;
 import flixel.util.FlxTimer;
 import funkin.game.FunkinLua;
 
+import funkin.states.editors.EditorLua;
+
 using StringTools;
 
 class EditorPlayState extends MusicBeatState

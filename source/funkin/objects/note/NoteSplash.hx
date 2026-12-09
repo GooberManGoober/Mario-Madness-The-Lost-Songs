@@ -2,7 +2,7 @@ package funkin.objects.note;
 
 import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.graphics.frames.FlxAtlasFrames;
+import funkin.states.PlayState;
 
 class NoteSplash extends FlxSprite
 {

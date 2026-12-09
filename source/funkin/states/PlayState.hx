@@ -6,8 +6,15 @@ import funkin.data.StageData;
 
 import funkin.game.modchart.*;
 
-import funkin.game.shaders.WiggleEffect.WiggleEffectType;
-import funkin.game.shaders.TitleScreenShaders.TVStatic;
+import funkin.game.shaders.AngelShader;
+import funkin.game.shaders.BrightnessContrastShader;
+import funkin.game.shaders.CamDupeShader;
+import funkin.game.shaders.OldTVShader;
+import funkin.game.shaders.RippleShader;
+import funkin.game.shaders.SilhouetteShader;
+import funkin.game.shaders.VCRBorder;
+import funkin.game.shaders.VCRMario85;
+import funkin.game.shaders.YCBUEndingShader;
 
 import funkin.game.DebugLuaText;
 import funkin.game.FunkinLua;
@@ -17,6 +24,17 @@ import funkin.objects.stageobjects.BubbleParticle;
 import funkin.objects.stageobjects.DirectChat;
 import funkin.objects.stageobjects.GrandDadRunners;
 import funkin.objects.stageobjects.LavaParticle;
+
+import funkin.states.editors.CharacterEditorState;
+import funkin.states.editors.ChartingState;
+
+import funkin.states.substates.GameOverSubstate;
+import funkin.states.substates.PauseSubState;
+
+import funkin.states.BotplayState;
+import funkin.states.CreditsState;
+import funkin.states.StoryMenuState;
+import funkin.states.WarpState;
 
 import flixel.FlxCamera;
 import flixel.FlxG;
@@ -1126,7 +1144,8 @@ class PlayState extends MusicBeatState
 					BF_ZOOM = 0.5;	
 					BF_CAM_EXTEND = 20;
 				}
-				else{
+				else
+				{
 					DAD_CAM_X = 420;
 					DAD_CAM_Y = 450;
 					DAD_ZOOM = 0.9;
@@ -1136,30 +1155,30 @@ class PlayState extends MusicBeatState
 					BF_ZOOM = 0.9;	
 					BF_CAM_EXTEND = 30;
 
-				var bg:BGSprite = new BGSprite('mario/EXE1/old/Brick3', -100, -100, 0.45, 0.45);
-				bg.setGraphicSize(Std.int(bg.width * 1.3));
-				bg.antialiasing = ClientPrefs.globalAntialiasing;
-				add(bg);
+					var bg:BGSprite = new BGSprite('mario/EXE1/old/Brick3', -100, -100, 0.45, 0.45);
+					bg.setGraphicSize(Std.int(bg.width * 1.3));
+					bg.antialiasing = ClientPrefs.globalAntialiasing;
+					add(bg);
 
-				var castillo:BGSprite = new BGSprite('mario/EXE1/old/Brick4', -100, -100, 0.55, 0.55);
-				castillo.antialiasing = ClientPrefs.globalAntialiasing;
-				castillo.setGraphicSize(Std.int(castillo.width * 1.3));
-				add(castillo);
+					var castillo:BGSprite = new BGSprite('mario/EXE1/old/Brick4', -100, -100, 0.55, 0.55);
+					castillo.antialiasing = ClientPrefs.globalAntialiasing;
+					castillo.setGraphicSize(Std.int(castillo.width * 1.3));
+					add(castillo);
 
-				var suelo:BGSprite = new BGSprite('mario/EXE1/old/BricksBG1', -300, -100, 1, 1);
-				suelo.antialiasing = ClientPrefs.globalAntialiasing;
-				suelo.setGraphicSize(Std.int(suelo.width * 1.4));
-				add(suelo);
+					var suelo:BGSprite = new BGSprite('mario/EXE1/old/BricksBG1', -300, -100, 1, 1);
+					suelo.antialiasing = ClientPrefs.globalAntialiasing;
+					suelo.setGraphicSize(Std.int(suelo.width * 1.4));
+					add(suelo);
 
-				var plantas:BGSprite = new BGSprite('mario/EXE1/old/Brick5', -60, 190, 1, 1);
-				plantas.setGraphicSize(Std.int(plantas.width * 1.3));
-				plantas.antialiasing = ClientPrefs.globalAntialiasing;
-				add(plantas);
+					var plantas:BGSprite = new BGSprite('mario/EXE1/old/Brick5', -60, 190, 1, 1);
+					plantas.setGraphicSize(Std.int(plantas.width * 1.3));
+					plantas.antialiasing = ClientPrefs.globalAntialiasing;
+					add(plantas);
 
-				var bloques:BGSprite = new BGSprite('mario/EXE1/old/BricksBG2', -100, -100, 0.95, 0.95);
-				bloques.setGraphicSize(Std.int(bloques.width * 1.3));
-				bloques.antialiasing = ClientPrefs.globalAntialiasing;
-				add(bloques);
+					var bloques:BGSprite = new BGSprite('mario/EXE1/old/BricksBG2', -100, -100, 0.95, 0.95);
+					bloques.setGraphicSize(Std.int(bloques.width * 1.3));
+					bloques.antialiasing = ClientPrefs.globalAntialiasing;
+					add(bloques);
 				}
 
 			case 'exesequel': // Mario.exe Classic

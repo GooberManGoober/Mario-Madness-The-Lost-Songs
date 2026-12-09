@@ -9,6 +9,8 @@ import haxe.format.JsonParser;
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
 
+import funkin.states.PlayState;
+
 using StringTools;
 
 typedef WeekFile =

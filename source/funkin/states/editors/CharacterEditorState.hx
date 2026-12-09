@@ -30,6 +30,9 @@ import openfl.events.Event;
 import openfl.events.IOErrorEvent;
 import openfl.net.FileReference;
 
+import funkin.objects.FlxUIDropDownMenuCustom;
+import funkin.states.editors.MasterEditorMenu;
+
 using StringTools;
 #if MODS_ALLOWED
 import sys.FileSystem;

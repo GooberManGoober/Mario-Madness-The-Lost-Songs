@@ -1,9 +1,5 @@
-package funkin.video;
+package flixel.video;
 
-import flixel.FlxBasic;
-import flixel.FlxCamera;
-import flixel.FlxG;
-import flixel.FlxState;
 #if web
 import openfl.events.NetStatusEvent;
 import openfl.media.Video;
@@ -11,32 +7,23 @@ import openfl.net.NetConnection;
 import openfl.net.NetStream;
 #else
 import openfl.events.Event;
-import vlc.DSBitmap;
+import vlc.VlcBitmap;
 #end
+import flixel.FlxBasic;
+import flixel.FlxG;
 
-// its just FlxVideo but with different positioning
-class DSVideo extends FlxBasic
+class FlxVideo extends FlxBasic
 {
 	#if VIDEOS_ALLOWED
-	public var finishCallback:Void->Void;
+	public var finishCallback:Void->Void = null;
 
-	public static var vlcBitmap:DSBitmap;
+	#if desktop
+	public static var vlcBitmap:VlcBitmap;
 	#end
 
-	public var finished:Bool = false;
-
-	public var state:FlxState;
-
-	public function new(name:String, camera:FlxCamera, state:FlxState)
+	public function new(name:String)
 	{
 		super();
-
-		this.state = state;
-
-		finishCallback = function()
-		{
-			finished = true;
-		};
 
 		#if web
 		var player:Video = new Video();
@@ -50,8 +37,8 @@ class DSVideo extends FlxBasic
 			onMetaData: function()
 			{
 				player.attachNetStream(netStream);
-				player.width = 256;
-				player.height = 384;
+				player.width = FlxG.width;
+				player.height = FlxG.height;
 			}
 		};
 		netConnect.addEventListener(NetStatusEvent.NET_STATUS, function(event:NetStatusEvent)
@@ -70,12 +57,9 @@ class DSVideo extends FlxBasic
 		#elseif desktop
 		// by Polybius, check out PolyEngine! https://github.com/polybiusproxy/PolyEngine
 
-		vlcBitmap = new DSBitmap();
-		state.add(vlcBitmap.renderSprite);
-		vlcBitmap.set_height(576);
-		vlcBitmap.set_width(384);
-		vlcBitmap.x = 448;
-		vlcBitmap.y = 72;
+		vlcBitmap = new VlcBitmap();
+		vlcBitmap.set_height(FlxG.stage.stageHeight);
+		vlcBitmap.set_width(FlxG.stage.stageHeight * (16 / 9));
 
 		vlcBitmap.onComplete = onVLCComplete;
 		vlcBitmap.onError = onVLCError;
@@ -87,7 +71,6 @@ class DSVideo extends FlxBasic
 		fixVolume(null);
 
 		FlxG.addChildBelowMouse(vlcBitmap);
-		vlcBitmap.renderSprite.cameras = [camera];
 		vlcBitmap.play(checkFile(name));
 		#end
 	}
@@ -108,7 +91,7 @@ class DSVideo extends FlxBasic
 
 	public static function onFocus()
 	{
-		if (vlcBitmap != null)
+		if (vlcBitmap != null && FlxG.autoPause)
 		{
 			vlcBitmap.resume();
 		}
@@ -116,7 +99,7 @@ class DSVideo extends FlxBasic
 
 	public static function onFocusLost()
 	{
-		if (vlcBitmap != null)
+		if (vlcBitmap != null && FlxG.autoPause)
 		{
 			vlcBitmap.pause();
 		}
@@ -134,10 +117,6 @@ class DSVideo extends FlxBasic
 
 	public function onVLCComplete()
 	{
-		vlcBitmap.renderSprite.visible = false;
-
-		state.remove(vlcBitmap.renderSprite);
-
 		vlcBitmap.stop();
 
 		// Clean player, just in case!
@@ -162,5 +141,6 @@ class DSVideo extends FlxBasic
 			finishCallback();
 		}
 	}
+	#end
 	#end
 }

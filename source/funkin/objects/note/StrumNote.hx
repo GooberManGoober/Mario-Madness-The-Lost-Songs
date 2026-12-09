@@ -2,9 +2,10 @@ package funkin.objects.note;
 
 import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.math.FlxPoint;
-import funkin.backend.math.*;
+
+import funkin.backend.math.Vector3;
+import funkin.states.PlayState;
 
 using StringTools;
 

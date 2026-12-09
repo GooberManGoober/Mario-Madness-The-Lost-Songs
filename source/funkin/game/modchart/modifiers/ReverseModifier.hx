@@ -10,6 +10,8 @@ import funkin.game.modchart.*;
 import funkin.game.modchart.Modifier.ModifierOrder;
 import ui.*;
 
+import funkin.states.PlayState;
+
 using StringTools;
 
 class ReverseModifier extends NoteModifier {

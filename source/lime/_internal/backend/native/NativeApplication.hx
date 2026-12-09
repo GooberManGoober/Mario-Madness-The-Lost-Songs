@@ -23,6 +23,8 @@ import lime.ui.KeyModifier;
 import lime.ui.Touch;
 import lime.ui.Window;
 
+import funkin.states.TitleState;
+
 #if !lime_debug
 @:fileXml('tags="haxe,release"')
 @:noDebug

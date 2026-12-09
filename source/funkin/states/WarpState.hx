@@ -1,27 +1,33 @@
 package funkin.states;
 
-import flash.text.TextField;
-import flixel.FlxCamera;
 import flixel.FlxCamera;
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;
-import flixel.addons.display.FlxGridOverlay;
 import flixel.effects.FlxFlicker;
 import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
-import flixel.math.FlxMath;
 import flixel.system.FlxSound;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
-import haxe.ValueException;
-import lime.utils.Assets;
+
 import openfl.Lib;
 import openfl.desktop.Clipboard;
 import openfl.filters.ShaderFilter;
+
+import funkin.data.WarpData;
+
+import funkin.game.shaders.CRTShader;
+
+import funkin.states.substates.PauseSubState;
+
+import funkin.states.PartyState;
+import funkin.states.PlayState;
+import funkin.states.MainMenuState;
+import funkin.states.LoadingState;
 
 using StringTools;
 

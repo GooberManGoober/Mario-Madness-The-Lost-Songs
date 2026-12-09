@@ -9,6 +9,8 @@ import openfl.Lib;
 import openfl.system.Capabilities;
 import openfl.utils.Assets;
 
+import funkin.states.PlayState;
+
 using StringTools;
 
 #if sys

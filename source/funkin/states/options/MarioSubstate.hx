@@ -6,6 +6,8 @@ import flixel.util.FlxColor;
 import flixel.FlxG;
 import flixel.FlxSprite;
 
+import funkin.objects.CheckboxThingie;
+
 using StringTools;
 
 class MarioSubstate extends MusicBeatSubstate
@@ -20,7 +22,9 @@ class MarioSubstate extends MusicBeatSubstate
 		'Enable Resume Wait',
 		'Menu BG',
 		'Enable Mr Virtual Mechanics',
+		#if DISCORD_ALLOWED
 		'Enable Discord Rich Presence'
+		#end
 	];
 
 	static var bglist:Array<String> = [
@@ -184,16 +188,12 @@ class MarioSubstate extends MusicBeatSubstate
 						ClientPrefs.pauseStart = !ClientPrefs.pauseStart;
 					case 'Enable Mr Virtual Mechanics':
 						ClientPrefs.noVirtual = !ClientPrefs.noVirtual;
+					#if DISCORD_ALLOWED
 					case 'Enable Discord Rich Presence':
 						ClientPrefs.noDiscord = !ClientPrefs.noDiscord;
-						if (ClientPrefs.noDiscord)
-						{
-							DiscordClient.start();
-						}
-						else
-						{
-							DiscordClient.shutdown();
-						}
+						if (ClientPrefs.noDiscord) DiscordClient.start();
+						else DiscordClient.shutdown();
+					#end
 				}
 				FlxG.sound.play(Paths.sound('scrollMenu'));
 				reloadValues();
@@ -248,8 +248,10 @@ class MarioSubstate extends MusicBeatSubstate
 				daText = "Change the Main Menu Background or make it random";
 			case 'Enable Mr Virtual Mechanics':
 				daText = "Disabling this will remove the extremely weird mechanic\nthat could be annoying for some people, specially when recording";
+			#if DISCORD_ALLOWED
 			case 'Enable Discord Rich Presence':
 				daText = "Enables the Game appearing in your Discord Status";
+			#end
 		}
 		descText.text = daText;
 
@@ -310,8 +312,10 @@ class MarioSubstate extends MusicBeatSubstate
 						daValue = ClientPrefs.pauseStart;
 					case 'Enable Mr Virtual Mechanics':
 						daValue = ClientPrefs.noVirtual;
+					#if DISCORD_ALLOWED
 					case 'Enable Discord Rich Presence':
 						daValue = ClientPrefs.noDiscord;
+					#end
 				}
 				checkbox.daValue = daValue;
 			}

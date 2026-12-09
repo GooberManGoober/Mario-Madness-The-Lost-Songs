@@ -3,6 +3,7 @@ package funkin.game.modchart;
 import flixel.math.FlxAngle;
 import funkin.game.modchart.*;
 import funkin.game.modchart.events.CallbackEvent;
+import funkin.states.PlayState;
 
 class Modcharts {
     static function numericForInterval(start, end, interval, func){

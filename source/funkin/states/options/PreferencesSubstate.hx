@@ -7,6 +7,8 @@ import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.graphics.FlxGraphic;
 
+import funkin.objects.CheckboxThingie;
+
 using StringTools;
 
 class PreferencesSubstate extends MusicBeatSubstate

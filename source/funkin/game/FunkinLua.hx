@@ -20,6 +20,8 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxTimer;
 import openfl.display.BlendMode;
 
+import funkin.states.PlayState;
+
 using StringTools;
 
 #if sys
